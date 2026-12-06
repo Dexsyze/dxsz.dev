@@ -17,6 +17,7 @@
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{overflow-x:clip}body{overflow-x:clip}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 .wrap{max-width:68rem;margin:0 auto;padding:0 1.5rem;position:relative}
@@ -107,7 +108,7 @@ ol p{color:var(--mute);font-size:1rem}
 .music.on .eq i:nth-child(2){animation-delay:.2s}.music.on .eq i:nth-child(3){animation-delay:.4s}
 @keyframes eq{to{height:14px}}
 
-@media(max-width:52rem){.hero{grid-template-columns:1fr;padding-top:1rem}.logo{justify-self:start;max-width:14rem;order:-1}.hero .back{width:16rem;right:-3rem}.cases,.demo .wrap{grid-template-columns:1fr}ol{grid-template-columns:1fr 1fr}.contact .ig{margin:1.5rem 0 0}}
+@media(max-width:52rem){.hero{grid-template-columns:1fr;padding-top:1rem}.logo{justify-self:start;max-width:14rem;order:-1}.hero .back{width:12rem;right:-1.5rem}.cases,.demo .wrap{grid-template-columns:1fr}ol{grid-template-columns:1fr 1fr}.contact .ig{margin:1.5rem 0 0}}
 @media(max-width:34rem){ol{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}.intro{display:none}.js .rv{opacity:1;transform:none}}
 
@@ -179,7 +180,19 @@ ol li:hover::before{color:var(--red);-webkit-text-stroke-color:var(--red)}
 .pick button.on{background:var(--red);color:#fff}
 .brief+.ig{margin-left:0}
 .igi{width:1.15em;height:1.15em;vertical-align:-.2em;margin-right:.5em}
-@media(max-width:34rem){.brief .row{grid-template-columns:1fr}}
+.fab{transition:transform .35s cubic-bezier(.2,.9,.2,1)}
+.fab.show.hide{transform:translateY(160%)}
+@media(max-width:34rem){
+.brief .row{grid-template-columns:1fr}
+.fab{padding:.6rem .85rem;font-size:.82rem}
+.music{padding:0;width:2.75rem;height:2.75rem;justify-content:center}
+.music #mt{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.logo{max-width:11rem}
+.pick button{min-height:2.75rem}
+header a.ig{padding:.5rem 0}
+section{padding:3.5rem 0}
+.hero{padding-bottom:3rem}
+}
 .big{cursor:pointer}
 .zapfx{position:fixed;inset:0;z-index:95;background:#f4f5ef;pointer-events:none;animation:zap .7s both}
 @keyframes zap{0%{opacity:0}8%{opacity:.95}16%{opacity:.1}26%{opacity:.8}100%{opacity:0}}
@@ -311,6 +324,7 @@ if(!was){b.classList.add("on");b.setAttribute("aria-pressed","true");t=b.dataset
 f.addEventListener("submit",function(e){e.preventDefault();var u=url();if(!window.open(u,"_blank","noopener"))location.href=u})})();
 
 (function(){var big=document.querySelector(".big");if(!big||rm)return;big.addEventListener("click",function(){var z=document.createElement("div");z.className="zapfx";document.body.appendChild(z);setTimeout(function(){z.remove()},750)})})();
+(function(){var c=document.querySelector(".contact"),f=document.querySelector(".fab");if(!c||!f||!("IntersectionObserver" in window))return;new IntersectionObserver(function(e){f.classList.toggle("hide",e[0].isIntersecting)},{threshold:.15}).observe(c)})();
 </script>
 </body>
 </html>
